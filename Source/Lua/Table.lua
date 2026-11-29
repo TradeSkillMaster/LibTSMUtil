@@ -536,12 +536,13 @@ function Table.RemoveRange(tbl, startIndex, endIndex)
 		table.removemulti(tbl, startIndex, numToRemove)
 		return
 	end
-	local newLen = #tbl - numToRemove
+	local len = #tbl
+	local newLen = len - numToRemove
 	for i = startIndex, newLen do
 		tbl[i] = tbl[i + numToRemove]
 	end
-	while #tbl > newLen do
-		tremove(tbl)
+	for i = len, newLen + 1, -1 do
+		tbl[i] = nil
 	end
 end
 
