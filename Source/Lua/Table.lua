@@ -14,6 +14,7 @@ local private = {
 	diffTemp = {},
 }
 local HAS_NATIVE_TABLE_EXTENSIONS = LibTSMUtil.IsRetail() or LibTSMUtil.IsForever()
+local MAX_REMOVE_MULTI_NUM = 50
 local READ_ONLY_TABLE_MT = {
 	__index = function(_, key) error(format("Key (%s) does not exist in read-only table", tostring(key)), 2) end,
 	__newindex = function(_, key) error(format("Writing (%s) to read-only table", tostring(key)), 2) end,
@@ -530,13 +531,18 @@ end
 ---@param endIndex number The last index to remove
 function Table.RemoveRange(tbl, startIndex, endIndex)
 	local numToRemove = endIndex - startIndex + 1
-	local newLen = #tbl - numToRemove
 	assert(numToRemove > 0)
+	if numToRemove <= MAX_REMOVE_MULTI_NUM then
+		table.removemulti(tbl, startIndex, numToRemove)
+		return
+	end
+	local len = #tbl
+	local newLen = len - numToRemove
 	for i = startIndex, newLen do
 		tbl[i] = tbl[i + numToRemove]
 	end
-	while #tbl > newLen do
-		tremove(tbl)
+	for i = len, newLen + 1, -1 do
+		tbl[i] = nil
 	end
 end
 
