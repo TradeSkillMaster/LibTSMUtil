@@ -71,7 +71,7 @@ end
 function private.CalculateForSimpleDataType(dataType, value, hash)
 	if dataType == "string" then
 		-- Iterate through 8 bytes at a time
-		for i = 1, ceil(strlenutf8(value) / 8) do
+		for i = 1, ceil(#value / 8) do
 			local b1, b2, b3, b4, b5, b6, b7, b8 = strbyte(value, (i - 1) * 8 + 1, i * 8)
 			hash = (hash * 33 + b1) % MAX_VALUE
 			if not b2 then break end
