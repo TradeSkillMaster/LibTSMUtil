@@ -41,7 +41,7 @@ end
 
 ---Adds a raw row to the CSV encoding context.
 ---@param context table The CSV encoding context
----@param ... string The raw data for the row
+---@param ... string|number The raw data for the row
 function CSV.EncodeAddRowDataRaw(context, ...)
 	tinsert(context, strjoin(",", ...))
 end
